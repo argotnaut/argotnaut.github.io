@@ -17,16 +17,119 @@
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
-  background: #FFA96F; /* dark background */
+  background: #ffa96f; /* dark background */
   color: #eee; /* light text */
-  display: flex;
-  flex-direction: column-reverse;
-  align-content: flex-end;
+  display: grid;
+  grid-template: 1fr / 1fr;
+  place-items: center;
 }
 
-header h1 {
-  font-size: 3rem;
-  margin-bottom: 2rem;
+body > * {
+  grid-column: 1 / 1;
+  grid-row: 1 / 1;
+}
+body #name {
+  z-index: 1;
+}
+body #main-container {
+  z-index: 2;
+}
+
+#main-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.headers {
+  --gap: 2rem;
+  --col-width: 14rem;
+  display: grid;
+  grid-template-columns: repeat(3, var(--col-width));
+  justify-content: center;
+  align-items: center;
+  gap: var(--gap);
+  padding: 2rem;
+  /* Slot shift distance: one column + one gap */
+  --step: calc(var(--col-width) + var(--gap));
+}
+
+.header-option {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transform: translateX(0) scale(1);
+  opacity: 0.75;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease;
+}
+
+.header-option > input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.header-option > h1 {
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* Default / Projects centered (#radio-projects:checked) */
+.headers:has(#radio-projects:checked) > .header-option:nth-child(1) {
+  z-index: 1;
+  transform: translateX(0) scale(1);
+}
+.headers:has(#radio-projects:checked) > .header-option:nth-child(2) {
+  z-index: 3;
+  transform: translateX(0) scale(1.4);
+  opacity: 1;
+}
+.headers:has(#radio-projects:checked) > .header-option:nth-child(3) {
+  z-index: 1;
+  transform: translateX(0) scale(1);
+}
+
+/* Articles centered: slot 3 crosses behind (-2 steps) -> smaller */
+.headers:has(#radio-articles:checked) > .header-option:nth-child(1) {
+  z-index: 3;
+  transform: translateX(var(--step)) scale(1.4);
+  opacity: 1;
+}
+.headers:has(#radio-articles:checked) > .header-option:nth-child(2) {
+  z-index: 2;
+  transform: translateX(var(--step)) scale(1);
+  opacity: 0.85;
+}
+.headers:has(#radio-articles:checked) > .header-option:nth-child(3) {
+  z-index: 0;
+  transform: translateX(calc(var(--step) * -2)) scale(0.8);
+  opacity: 0.85;
+}
+
+/* Tools centered: slot 1 crosses behind (+2 steps) -> smaller */
+.headers:has(#radio-tools:checked) > .header-option:nth-child(1) {
+  z-index: 0;
+  transform: translateX(calc(var(--step) * 2)) scale(0.8);
+  opacity: 0.85;
+}
+.headers:has(#radio-tools:checked) > .header-option:nth-child(2) {
+  z-index: 2;
+  transform: translateX(calc(var(--step) * -1)) scale(1);
+  opacity: 0.85;
+}
+.headers:has(#radio-tools:checked) > .header-option:nth-child(3) {
+  z-index: 3;
+  transform: translateX(calc(var(--step) * -1)) scale(1.4);
+  opacity: 1;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
   text-align: center;
   font-family: "Moirai One";
 }
@@ -46,43 +149,17 @@ header h1 {
   gap: 1.5rem;
 }
 
-/* #menu li a {
-    text-decoration: none;
-    color: #eee;
-    display: block;
-    border-radius: 8px;
-    background: #222;
-    padding: 1rem 2rem;
-    font-size: 1.5rem;
-    text-align: center;
-    transition: background .3s, transform .3s;
-}
-
-#menu li a:hover {
-    background: #333;
-    transform: scale(1.05);
-}
-
-#menu li a {
-    box-shadow: 0 4px 8px rgba(0,0,0,.5);
-} */
-
 .projects-container {
-  height: calc(100% - 60px);
-  max-width: calc(100% - 230px);
-  position: absolute;
-  right: 50px;
-  top: 41px;
-  width: calc(50% - 30px);
+  padding: 1rem;
 }
 
 ul {
-    display: block;
-    list-style-type: disc;
-    margin-block-start: 1em;
-    margin-block-end: 1em;
-    padding-inline-start: 40px;
-    unicode-bidi: isolate;
+  display: block;
+  list-style-type: disc;
+  margin-block-start: 1em;
+  margin-block-end: 1em;
+  padding-inline-start: 40px;
+  unicode-bidi: isolate;
 }
 
 .projects-list {
@@ -130,15 +207,16 @@ ul {
   background: #131313;
   height: 2px;
   position: absolute;
-  top: 0;
-  width: 100%;
+  top: auto;
+  max-width:;
 }
 
 .projects-element .projects-line {
   bottom: 0;
   top: auto;
+  width: 100%;
 }
 
 .projects-element:hover .projects-name {
-    transform: translate3d(10px, 0, 0);
+  transform: translate3d(10px, 0, 0);
 }
