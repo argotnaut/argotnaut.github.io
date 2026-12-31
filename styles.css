@@ -95,7 +95,6 @@ body #main-container {
 
 #main-container:has(#radio-projects:checked) #projects-list {
   transform: scaleX(1);
-  background-color: green;
 }
 
 #main-container:has(#radio-projects:checked) #articles-list {
