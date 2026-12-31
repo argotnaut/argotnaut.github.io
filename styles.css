@@ -93,6 +93,19 @@ body #main-container {
   transform: translateX(0) scale(1);
 }
 
+#main-container:has(#radio-projects:checked) #projects-list {
+  transform: scaleX(1);
+  background-color: green;
+}
+
+#main-container:has(#radio-projects:checked) #articles-list {
+  transform: scaleX(0);
+}
+
+#main-container:has(#radio-projects:checked) #tools-list {
+  transform: scaleX(0);
+}
+
 /* Articles centered: slot 3 crosses behind (-2 steps) -> smaller */
 .headers:has(#radio-articles:checked) > .header-option:nth-child(1) {
   z-index: 3;
@@ -110,6 +123,18 @@ body #main-container {
   opacity: 0.85;
 }
 
+#main-container:has(#radio-articles:checked) #projects-list {
+  transform: scaleX(0);
+}
+
+#main-container:has(#radio-articles:checked) #articles-list {
+  transform: scaleX(1);
+}
+
+#main-container:has(#radio-articles:checked) #tools-list {
+  transform: scaleX(0);
+}
+
 /* Tools centered: slot 1 crosses behind (+2 steps) -> smaller */
 .headers:has(#radio-tools:checked) > .header-option:nth-child(1) {
   z-index: 0;
@@ -125,6 +150,18 @@ body #main-container {
   z-index: 3;
   transform: translateX(calc(var(--step) * -1)) scale(1.4);
   opacity: 1;
+}
+
+#main-container:has(#radio-tools:checked) #projects-list {
+  transform: scaleX(0);
+}
+
+#main-container:has(#radio-tools:checked) #articles-list {
+  transform: scaleX(0);
+}
+
+#main-container:has(#radio-tools:checked) #tools-list {
+  transform: scaleX(1);
 }
 
 h1 {
@@ -149,8 +186,10 @@ h1 {
   gap: 1.5rem;
 }
 
-.projects-container {
+.list-container {
   padding: 1rem;
+  display: flex;
+  flex-direction: row;
 }
 
 ul {
@@ -162,14 +201,16 @@ ul {
   unicode-bidi: isolate;
 }
 
-.projects-list {
+.list {
   list-style: none;
   margin: 0;
   padding: 0;
   width: 100%;
+  transform: scale(0.25);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.projects-element {
+.list-element {
   align-items: center;
   color: #131313;
   display: flex;
@@ -181,15 +222,15 @@ ul {
   width: 100%;
 }
 
-.projects-element a {
+.list-element a {
   color: #131313;
 }
 
-.projects-element span {
+.list-element span {
   display: inline-block;
 }
 
-.projects-name {
+.list-element-name {
   overflow: hidden;
   transition: transform 0.3s cubic-bezier(0.215, 0.61, 0.355, 1);
   font-family: "Moirai One";
@@ -208,15 +249,14 @@ ul {
   height: 2px;
   position: absolute;
   top: auto;
-  max-width:;
 }
 
-.projects-element .projects-line {
+.list-element .projects-line {
   bottom: 0;
   top: auto;
   width: 100%;
 }
 
-.projects-element:hover .projects-name {
+.list-element:hover .list-element-name {
   transform: translate3d(10px, 0, 0);
 }
